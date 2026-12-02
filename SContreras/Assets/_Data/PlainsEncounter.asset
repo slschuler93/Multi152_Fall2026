@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d87667b90bb77c4da69bdef8281c4a5, type: 3}
+  m_Name: PlainsEncounter
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnProfile
+  profileName: Plans
+  enemyTypes:
+  - {fileID: 11400000, guid: e06477d9a617673418ebf8d9f28976b7, type: 2}
+  - {fileID: 11400000, guid: 170d7451ef812dc4bb0c508075bffbcc, type: 2}
+  - {fileID: 11400000, guid: 372090c748861e94eaba95d714f3e250, type: 2}
+  - {fileID: 11400000, guid: b37ce03abcbddbb4eb40332ead7c3239, type: 2}
+  minEnemies: 3
+  maxEnemies: 5
+  cooldownAfterClear: 10

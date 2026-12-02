@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ba85038bb9c03f4db70cf9da13a5421, type: 3}
+  m_Name: PlantType
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyType
+  enemyName: Planty
+  enemyPrefab: {fileID: 8359933916598094298, guid: 30065e62df4ddb94c873acaf1429de9f, type: 3}
+  difficultyValue: 2
