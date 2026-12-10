@@ -9,7 +9,6 @@ public class PlayerMovement : MonoBehaviour
     public PlayerTargeting targeting;
 
     [SerializeField] private Transform moveReference;
-    [SerializeField] private PlayerCameraManager cameraManager;
 
     void Update()
     {
@@ -21,21 +20,11 @@ public class PlayerMovement : MonoBehaviour
         Vector3 forward;
         Vector3 right;
 
-        //FPS
-        if(cameraManager != null && cameraManager.IsFirstPerson())
+        if (targeting != null && targeting.IsLockedOn && targeting.LockedTarget != null)
         {
             forward = transform.forward;
             right = transform.right;
         }
-
-        //Lock On
-        else if(targeting != null && targeting.IsLockedOn && targeting.LockedTarget != null)
-        {
-            forward = transform.forward;
-            right = transform.right;
-        }
-
-        //TP
         else
         {
             forward = moveReference.forward;
@@ -65,9 +54,10 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        else if (cameraManager != null && !cameraManager.IsFirstPerson() && movement.sqrMagnitude > 0.01f)
+        else if (movement.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(movement);
+
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
         }
     }

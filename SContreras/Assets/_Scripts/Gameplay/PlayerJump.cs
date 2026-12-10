@@ -17,11 +17,18 @@ public class PlayerJump : MonoBehaviour
    [Header("Weight Setting")]
    public PlayerGrab playerGrab;
 
-   private Rigidbody rb;
+   [Header("Animation")]
+   public PlayerAnimatorController animatorController;
 
+   private Rigidbody rb;
    private bool isGrounded;
 
    public float CurrentJumpForce {get; private set;}
+
+   public bool IsGrounded
+   {
+      get {return isGrounded;}
+   }
 
     void Start()
     {
@@ -45,12 +52,10 @@ public class PlayerJump : MonoBehaviour
       {
          Jump();
       }
-
    }
 
    void Jump()
    {
       rb.AddForce(Vector3.up * CurrentJumpForce, ForceMode.Impulse);
-
    }
 }

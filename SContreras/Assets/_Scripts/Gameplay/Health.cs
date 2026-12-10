@@ -4,6 +4,8 @@ using TMPro;
 
 public class Health : MonoBehaviour
 {
+    public System.Action<int> OnHealthChanged;
+
     [Header("Health Bar")]
     public Slider healthSlider;
     public Image healthFill;
@@ -38,6 +40,8 @@ public class Health : MonoBehaviour
 
         UpdateHealthUI();
 
+        OnHealthChanged?.Invoke(currentHealth);
+
         if (currentHealth <= 0)
         {
             Death();
@@ -51,6 +55,8 @@ public class Health : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         UpdateHealthUI();
+
+        OnHealthChanged?.Invoke(currentHealth);
     }
 
     private void UpdateHealthUI()

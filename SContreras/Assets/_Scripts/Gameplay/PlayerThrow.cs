@@ -9,17 +9,15 @@ public class PlayerThrow : MonoBehaviour
 
     public float throwForce = 20f;
 
-    public PlayerAnimatorController animatorController;
-
     void Update()
     {
         if (throwAction.action.triggered)
         {
-            animatorController?.PlayThrow();
+            ThrowObject();
         }
     }
 
-    public void ThrowObject()
+    void ThrowObject()
     {
         if (playerGrab.HeldObject == null)
         {
